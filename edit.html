@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit College Details</title>
+    <link rel="stylesheet" href="/form.css">
+</head>
+<body>
+    <h1 style="text-align: center;">EDIT COLLEGE DETAILS</h1>
+
+    <form action="/edit/{{ row[0] }}" method="POST" class="card">
+        <div class="field">
+            <label>COLLEGE NAME:</label>
+            <input name="cname" type="text" value="{{ row[1] }}" required>
+        </div>
+
+        <div class="field">
+            <label>COLLEGE CODE:</label>
+            <input name="ccode" type="text" value="{{ row[2] }}" required>
+        </div>
+
+        <div class="field">
+            <label>COLLEGE TYPE:</label>
+            <select name="ctype">
+                <option value="ENGINEERING" {% if row[3] == 'ENGINEERING' %}selected{% endif %}>ENGINEERING</option>
+                <option value="ARTS" {% if row[3] == 'ARTS' %}selected{% endif %}>ARTS</option>
+                <option value="MEDICAL" {% if row[3] == 'MEDICAL' %}selected{% endif %}>MEDICAL</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>ADDRESS:</label>
+            <textarea name="address" rows="3">{{ row[4] }}</textarea>
+        </div>
+
+        <div class="field">
+            <label>CITY:</label>
+            <input name="city" type="text" value="{{ row[5] }}">
+        </div>
+
+        <div class="field">
+            <label>STATE:</label>
+            <input name="state" type="text" value="{{ row[6] }}">
+        </div>
+
+        <div class="field">
+            <label>COLLEGE E-MAIL:</label>
+            <input name="email" type="email" value="{{ row[7] }}" required>
+        </div>
+
+        <div class="field">
+            <label>CONTACT NUMBER:</label>
+            <input name="number" type="number" value="{{ row[8] }}" required>
+        </div>
+
+        <div class="actions">
+            <button type="submit">UPDATE</button>
+            <a href="/" class="cancel-link">Cancel</a>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Colleges</title>
+    <link rel="stylesheet" th:href="@{/form.css}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" th:href="@{/}">College Portal</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/register}">Register College</a>
+            <a class="active" th:href="@{/colleges}" aria-current="page">Registered Colleges</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">COLLEGE DIRECTORY</p>
+                <h1 class="page-title">Registered Colleges</h1>
+            </div>
+            <a class="dashboard-action" th:href="@{/register}">Register a college</a>
+        </div>
+
+        <section class="card table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>College Name</th>
+                        <th>Code</th>
+                        <th>Type</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="registeredCollege : ${colleges}">
+                        <td class="col-name" th:text="${registeredCollege.collegeName}"></td>
+                        <td th:text="${registeredCollege.collegeCode}"></td>
+                        <td th:text="${registeredCollege.collegeType}"></td>
+                        <td class="col-address" th:text="${registeredCollege.address}"></td>
+                        <td th:text="${registeredCollege.city}"></td>
+                        <td th:text="${registeredCollege.state}"></td>
+                        <td class="col-email" th:text="${registeredCollege.email}"></td>
+                        <td class="col-contact" th:text="${registeredCollege.contactNumber}"></td>
+                        <td class="col-actions">
+                            <a th:href="@{/edit/{id}(id=${registeredCollege.id})}" class="btn-edit">Edit</a>
+                            <form th:action="@{/delete/{id}(id=${registeredCollege.id})}" method="post" class="inline-form"
+                                  onsubmit="return confirm('Delete this record?');">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(colleges)}">
+                        <td colspan="9" class="empty-state">No colleges have been registered yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

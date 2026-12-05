@@ -1,0 +1,266 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+form.card {
+    max-width: 480px;
+    margin: 0 auto 24px auto;
+}
+
+.card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+h1, h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccd1d9;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 10px 18px;
+    background-color: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0052cc;
+}
+
+.cancel-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cancel-link:hover {
+    text-decoration: underline;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    max-width: 1200px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+form.card {
+    max-width: 480px;
+    margin: 0 auto 28px auto;
+}
+
+.card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 24px;
+}
+
+.table-card {
+    overflow-x: auto;
+}
+
+h1, h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccd1d9;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 10px 18px;
+    background-color: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0052cc;
+}
+
+.cancel-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cancel-link:hover {
+    text-decoration: underline;
+}
+
+/* Table styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #2c3e50;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 14px;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e9f0;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #f9fbfc;
+}
+
+.data-table tbody tr:hover {
+    background-color: #eef5ff;
+}
+
+.col-name {
+    min-width: 200px;
+    font-weight: 500;
+}
+
+.col-address {
+    min-width: 150px;
+}
+
+.col-email {
+    word-break: break-all;
+    min-width: 170px;
+}
+
+.col-contact {
+    white-space: nowrap;
+}
+
+.col-actions {
+    white-space: nowrap;
+}
+
+.btn-edit, .btn-delete {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background-color: #e8f1ff;
+    color: #0052cc;
+    margin-right: 6px;
+}
+
+.btn-edit:hover {
+    background-color: #0066ff;
+    color: #ffffff;
+}
+
+.btn-delete {
+    background-color: #ffeaea;
+    color: #c92a2a;
+}
+
+.btn-delete:hover {
+    background-color: #c92a2a;
+    color: #ffffff;
+}

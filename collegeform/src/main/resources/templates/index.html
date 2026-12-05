@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Dashboard</title>
+    <link rel="stylesheet" th:href="@{/form.css}">
+</head>
+<body class="dashboard-page">
+    <header class="site-header">
+        <a class="brand" th:href="@{/}">College Portal</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="active" th:href="@{/}" aria-current="page">Dashboard</a>
+            <a th:href="@{/register}">Register College</a>
+            <a th:href="@{/colleges}">Registered Colleges</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-content">
+        <section class="dashboard-welcome">
+            <p class="eyebrow">COLLEGE MANAGEMENT</p>
+            <h1>Welcome to your dashboard</h1>
+            <p>Manage college registrations and keep your directory up to date.</p>
+        </section>
+
+        <section class="dashboard-grid" aria-label="College management">
+            <article class="dashboard-card count-card">
+                <p class="card-label">REGISTERED COLLEGES</p>
+                <p class="college-count" th:text="${collegeCount}">0</p>
+                <a th:href="@{/colleges}">View all colleges <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="dashboard-card">
+                <h2>Register a college</h2>
+                <p>Add a college and its contact information to the directory.</p>
+                <a class="dashboard-action" th:href="@{/register}">Open registration form</a>
+            </article>
+            <article class="dashboard-card">
+                <h2>College directory</h2>
+                <p>Review, edit, or remove colleges that are already registered.</p>
+                <a class="dashboard-action" th:href="@{/colleges}">View registered colleges</a>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

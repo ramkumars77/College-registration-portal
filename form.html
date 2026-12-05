@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Registration Form</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <center>
+        <h1>COLLEGE REGISTRATION FORM</h1>
+    </center>
+
+    <form action="/submit" method="POST" class="card">
+        <div>
+            <label>COLLEGE NAME:</label><br>
+            <input id="cname" name="cname" type="text" placeholder="ENTER COLLEGE NAME"><br><br>
+
+            <label>COLLEGE CODE:</label><br>
+            <input id="ccode" name="ccode" type="text" placeholder="ENTER COLLEGE CODE"><br><br>
+
+            <label>COLLEGE TYPE:</label><br>
+            <select id="ctype" name="ctype">
+                <option value="ENGINEERING">ENGINEERING</option>
+                <option value="ARTS">ARTS</option>
+                <option value="MEDICAL">MEDICAL</option>
+            </select><br><br>
+
+            <label>ADDRESS:</label><br>
+            <textarea id="address" name="address" placeholder="ENTER COLLEGE ADDRESS"></textarea><br><br>
+
+            <label>CITY:</label><br>
+            <input id="city" name="city" type="text" placeholder="ENTER CITY"><br><br>
+
+            <label>STATE:</label><br>
+            <input id="state" name="state" type="text" placeholder="ENTER STATE"><br><br>
+
+            <label>COLLEGE E-MAIL:</label><br>
+            <input id="email" name="email" type="email" placeholder="ENTER COLLEGE E-MAIL"><br><br>
+
+            <label>CONTACT NUMBER:</label><br>
+            <input id="number" name="number" type="number" placeholder="ENTER CONTACT NUMBER"><br><br>
+
+            <center>
+            <button id="submit" type="submit">REGISTER COLLEGE</button>
+            </center>
+        </div>
+    </form>
+
+<div class="view-toggle-bar">
+        <button type="button" onclick="toggleTable()" class="btn-secondary" id="toggleViewBtn">
+            View Registered Colleges
+        </button>
+    </div>
+
+    <div id="registeredSection" class="card table-card" style="display: none;">
+        <h2>Registered Colleges</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>College Name</th>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th>Address</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td class="col-name">{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td class="col-address">{{ row[4] }}</td>
+                    <td>{{ row[5] }}</td>
+                    <td>{{ row[6] }}</td>
+                    <td class="col-email">{{ row[7] }}</td>
+                    <td class="col-contact">{{ row[8] }}</td>
+                    <td class="col-actions">
+                        <a href="/edit/{{ row[0] }}" class="btn-edit">Edit</a>
+                        <a href="/delete/{{ row[0] }}" class="btn-delete" onclick="return confirm('Delete this record?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script src="form.js"></script>
+</body>
+</html>

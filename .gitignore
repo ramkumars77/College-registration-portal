@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+__pycache__/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+
+collegeform/target/
+collegeform/src/main/resources/static/assets/
+collegeform/src/main/resources/static/index.html

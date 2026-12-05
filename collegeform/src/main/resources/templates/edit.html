@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit College Details</title>
+    <link rel="stylesheet" th:href="@{/form.css}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" th:href="@{/}">College Portal</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Dashboard</a>
+            <a th:href="@{/register}">Register College</a>
+            <a class="active" th:href="@{/colleges}" aria-current="page">Registered Colleges</a>
+        </nav>
+    </header>
+
+    <h1 class="page-title">EDIT COLLEGE DETAILS</h1>
+
+    <form th:action="@{/edit/{id}(id=${collegeId})}" th:object="${college}" method="post"
+          class="card registration-form">
+        <div class="field">
+            <label for="collegeName">COLLEGE NAME:</label>
+            <input id="collegeName" th:field="*{collegeName}" type="text" required>
+            <span class="error" th:if="${#fields.hasErrors('collegeName')}" th:errors="*{collegeName}"></span>
+        </div>
+
+        <div class="field">
+            <label for="collegeCode">COLLEGE CODE:</label>
+            <input id="collegeCode" th:field="*{collegeCode}" type="text" required>
+            <span class="error" th:if="${#fields.hasErrors('collegeCode')}" th:errors="*{collegeCode}"></span>
+        </div>
+
+        <div class="field">
+            <label for="collegeType">COLLEGE TYPE:</label>
+            <select id="collegeType" th:field="*{collegeType}" required>
+                <option value="ENGINEERING">ENGINEERING</option>
+                <option value="ARTS">ARTS</option>
+                <option value="MEDICAL">MEDICAL</option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('collegeType')}" th:errors="*{collegeType}"></span>
+        </div>
+
+        <div class="field">
+            <label for="address">ADDRESS:</label>
+            <textarea id="address" th:field="*{address}" rows="3"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+        </div>
+
+        <div class="field">
+            <label for="city">CITY:</label>
+            <input id="city" th:field="*{city}" type="text">
+            <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+        </div>
+
+        <div class="field">
+            <label for="state">STATE:</label>
+            <input id="state" th:field="*{state}" type="text">
+            <span class="error" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></span>
+        </div>
+
+        <div class="field">
+            <label for="email">COLLEGE E-MAIL:</label>
+            <input id="email" th:field="*{email}" type="email" required>
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div class="field">
+            <label for="contactNumber">CONTACT NUMBER:</label>
+            <input id="contactNumber" th:field="*{contactNumber}" type="tel" maxlength="15" required>
+            <span class="error" th:if="${#fields.hasErrors('contactNumber')}" th:errors="*{contactNumber}"></span>
+        </div>
+
+        <div class="actions">
+            <button type="submit">UPDATE</button>
+            <a th:href="@{/colleges}" class="cancel-link">Cancel</a>
+        </div>
+    </form>
+</body>
+</html>
